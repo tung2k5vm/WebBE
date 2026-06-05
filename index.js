@@ -14,7 +14,7 @@ dbConnect();
 
 app.use(cors({
   origin: "http://localhost:3000",
-  credentials: true, 
+  credentials: true,
 }));
 app.use(express.json());
 
@@ -27,7 +27,7 @@ app.use(session({
 }));
 
 app.use("/images", express.static(path.join(__dirname, "images")));
-app.use("/admin", AdminRouter); 
+app.use("/admin", AdminRouter);
 
 app.use((req, res, next) => {
   if (req.path === "/api/user" && req.method === "POST") {
